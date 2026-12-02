@@ -40,7 +40,7 @@ if errorlevel 1 (
 
 rem --- clean ---
 if /i "%~1"=="clean" (
-    del /q coop.bin preempt.bin meijin10.bin trace.bin crash.bin 2>nul
+    del /q hello.bin coop.bin preempt.bin meijin10.bin trace.bin crash.bin 2>nul
     del /q *.lst 2>nul
     echo きれいにしました。
     exit /b 0
@@ -54,7 +54,7 @@ if not "%~1"=="" (
 
 rem --- 全部ビルド ---
 set FAILED=0
-for %%F in (coop preempt meijin10 trace crash) do (
+for %%F in (hello coop preempt meijin10 trace crash) do (
     call :build %%F
     if errorlevel 1 set FAILED=1
 )

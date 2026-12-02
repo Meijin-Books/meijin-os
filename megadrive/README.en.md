@@ -30,6 +30,7 @@ Step (0) is there because a 68000 `trap` does not raise the interrupt mask (Chap
 
 | File | What it is | Chapter |
 |---|---|---|
+| `hello.asm` | Boot and main loop (vector table, ROM header, VDP setup; shows HELLO and waits for VBlank) | Chapter 19, Appendix A section 3 |
 | `coop.asm` | **v0.1** Cooperative multitasking | Chapter 20, Appendix G-3 |
 | `preempt.asm` | **v0.2** Preemptive (the only differences from v0.1: vector 30 is re-pointed, and the tasks' `trap #0` is removed) | Chapter 20, section 7 |
 | `meijin10.asm` | **v1.0** The finished version (user mode + system calls + exceptions + Alloc/Free) | Chapters 21–26, Appendix G-4 |
@@ -56,6 +57,8 @@ Load the resulting `.bin` into [BlastEm](https://www.retrodev.com/blastem/) or a
 
 ## What you should see
 
+**`hello.asm`** — `HELLO` appears in the middle of the screen. There is no OS yet; the main loop just goes around once per VBlank (Chapter 19).
+
 **`coop.asm`** — The same value climbs on the upper and lower rows (`2A = 2A`).
 
 **`preempt.asm`** — Neither task calls `trap #0`, and both still run (`48A1` vs. `3FBA`; Chapter 20, section 7).
@@ -72,7 +75,7 @@ Load the resulting `.bin` into [BlastEm](https://www.retrodev.com/blastem/) or a
 python3 tools/verify.py      # or: make verify / build.bat verify
 ```
 
-Excerpt (16 checks in all; the script prints its messages in Japanese, translated here):
+Excerpt (17 checks in all; the script prints its messages in Japanese, translated here):
 
 ```
 [ 2] Ch.20 s.5: Yield is 13 instructions (the core)
@@ -90,7 +93,7 @@ Excerpt (16 checks in all; the script prints its messages in Japanese, translate
 [15] Ch.26 s.2: the allocator (Alloc / Free) never lends the same room twice
      [OK  ] lent=[$FF8000, $FF8100, $FF8200] re-lent after free=$FF8100
 ----------------------------------------------------------------
-Result: 16 / 16 checks OK
+Result: 17 / 17 checks OK
 ```
 
 > The error code recorded by `crash.asm` depends on where the corrupted PC happens to land

@@ -12,7 +12,7 @@
 VASM   ?= vasmm68k_mot
 VFLAGS ?= -Fbin
 
-TARGETS = coop.bin preempt.bin meijin10.bin trace.bin crash.bin
+TARGETS = hello.bin coop.bin preempt.bin meijin10.bin trace.bin crash.bin
 DEPS    = vdp.asm font.asm
 
 all: $(TARGETS)

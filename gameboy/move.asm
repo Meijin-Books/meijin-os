@@ -3,7 +3,7 @@
 ; 十字キーでキャラクター（スプライト）を動かす
 ; ビルド:
 ;   rgbasm -o move.o move.asm
-;   rgblink -o move.gb move.o
+;   rgblink -p 0xFF -o move.gb move.o
 ;   rgbfix -v -p 0xFF move.gb
 ; =============================================
 

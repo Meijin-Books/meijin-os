@@ -2,7 +2,7 @@
 
 # 第2部　ゲームボーイ編 ── MeijinOS（LR35902）
 
-書籍『OS の基本実装概要 ― ゲームボーイ・メガドライブ・GBA・RISC-V ― 四つの機械で、同じ骨格を四度つくる』第2部（第8〜17章）・付録G のソースコードです。
+書籍『ゲームボーイから始めるOS自作入門 ― メガドライブ・GBA・RISC-V で、4つの OS を作る』第2部（第8〜17章）・付録G のソースコードです。
 8 ビット・8KB・保護なしの機械で、心臓部 32 命令の OS を v0.1 → v0.2 → v1.0 と育てます。
 
 ## ファイル
@@ -38,8 +38,8 @@
 
 ```sh
 rgbasm  -o coop.o  coop.asm
-rgblink -o coop.gb -n coop.sym coop.o   # -n でシンボル表（BGB が自動で読む）
-rgbfix  -v -p 0xFF coop.gb
+rgblink -p 0xFF -o coop.gb -n coop.sym coop.o   # -p で空きを $FF に、-n でシンボル表（BGB が自動で読む）
+rgbfix  -v -p 0xFF coop.gb                       # ヘッダを整える（-p は 32KB に満たないときの継ぎ足し）
 ```
 
 `make` があれば `make` 一語で全部できます（`Makefile`）。

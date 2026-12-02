@@ -3,7 +3,7 @@
 ; 画面に HELLO WORLD と表示する
 ; ビルド:
 ;   rgbasm -o hello.o hello.asm
-;   rgblink -o hello.gb hello.o
+;   rgblink -p 0xFF -o hello.gb hello.o
 ;   rgbfix -v -p 0xFF hello.gb
 ; =============================================
 INCLUDE "hardware.inc"

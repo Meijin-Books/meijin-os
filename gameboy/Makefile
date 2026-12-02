@@ -7,7 +7,7 @@ all: $(TARGETS)
 	rgbasm -o $@ $<
 
 %.gb: %.o
-	rgblink -o $@ -n $*.sym $<
+	rgblink -p 0xFF -o $@ -n $*.sym $<
 	rgbfix -v -p 0xFF $@
 
 clean:

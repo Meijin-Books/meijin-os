@@ -2,10 +2,10 @@
 
 # meijin-os
 
-書籍『**OS の基本実装概要 ― ゲームボーイ・メガドライブ・GBA・RISC-V ― 四つの機械で、同じ骨格を四度つくる**』（Meijin シリーズ）のサンプルコードです。
-ゲームボーイ・メガドライブ・ゲームボーイアドバンス・RISC-V（QEMU）の四つの機械で、同じ骨格の小さな OS を四度作ります。
+書籍『**ゲームボーイから始めるOS自作入門 ― メガドライブ・GBA・RISC-V で、4つの OS を作る**』（Meijin シリーズ）のサンプルコードです。
+ゲームボーイ・メガドライブ・ゲームボーイアドバンス・RISC-V（QEMU）の四つの機種で、同じ骨格の小さな OS を四度作ります。
 
-| フォルダ | 部 | 機械 / CPU | 主題 |
+| フォルダ | 部 | 機種 / CPU | 主題 |
 |---|---|---|---|
 | [`gameboy/`](gameboy/)     | 第2部（第8〜17章）  | ゲームボーイ / LR35902（8 ビット・保護なし） | 心臓部 32 命令。壁のない世界 |
 | [`megadrive/`](megadrive/) | 第3部（第18〜26章） | メガドライブ / MC68000（二段特権）           | 心臓部 13 命令。特権分離のはじまり |
@@ -20,14 +20,14 @@
 
 ## 必要なもの
 
-| 機械 | アセンブラ / コンパイラ | エミュレータ |
+| 機種 | アセンブラ / コンパイラ | エミュレータ |
 |---|---|---|
 | ゲームボーイ | [RGBDS](https://rgbds.gbdev.io/) 0.9 系以降 | BGB / SameBoy / Emulicious |
 | メガドライブ | [vasm](http://sun.hasenbraten.de/vasm/)（`vasmm68k_mot`） | BlastEm |
 | GBA | [devkitARM](https://devkitpro.org/) または `arm-none-eabi-gcc` | [mGBA](https://mgba.io/) |
 | RISC-V | `riscv64-unknown-elf-gcc` 13 以降 | `qemu-system-riscv32` 8 以降 |
 
-詳しくは本書の付録A「4機種のビルド環境と道具立て」を。
+詳しくは本書の付録A「四機種のビルド環境とツール」を。
 
 ## 入手
 
@@ -42,7 +42,7 @@ Git を使わない場合は、ページ上部の緑色の **Code** ボタン �
 | 機械 | 確認方法 |
 |---|---|
 | ゲームボーイ | RGBDS 0.9.4 でビルド、libmgba（mGBA 0.10）で実行しカウンタとタスク表を確認 |
-| メガドライブ | `tools/verify.py`（付属の 68000 エミュレータ）で 16 / 16 項目 OK |
+| メガドライブ | `tools/verify.py`（付属の 68000 エミュレータ）で 17 / 17 項目 OK |
 | GBA | arm-none-eabi-gcc 13.2 でビルド、mGBA 0.10（libmgba）で実行・画面確認 |
 | RISC-V | riscv64-unknown-elf-gcc 13.2 / QEMU 8.2.2 で実行、`riscv/measured_log.txt` と一致 |
 

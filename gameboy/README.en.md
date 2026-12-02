@@ -40,8 +40,8 @@ This folder also holds the source code for the book _Learn Assembly and Build a 
 
 ```sh
 rgbasm  -o coop.o  coop.asm
-rgblink -o coop.gb -n coop.sym coop.o   # -n writes a symbol file (BGB loads it automatically)
-rgbfix  -v -p 0xFF coop.gb
+rgblink -p 0xFF -o coop.gb -n coop.sym coop.o   # -p fills unused space with $FF; -n writes a symbol file (BGB loads it automatically)
+rgbfix  -v -p 0xFF coop.gb                       # fixes the header (-p only pads a ROM smaller than 32 KB)
 ```
 
 If you have `make`, a single `make` builds everything (`Makefile`).

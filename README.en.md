@@ -44,7 +44,7 @@ If you don't use Git, click the green **Code** button at the top of the page and
 | Machine | How it was checked |
 |---|---|
 | Game Boy | Built with RGBDS 0.9.4; run on libmgba (mGBA 0.10) to check the counters and the task table |
-| Mega Drive | `tools/verify.py` (with the bundled 68000 emulator): 16 / 16 checks OK |
+| Mega Drive | `tools/verify.py` (with the bundled 68000 emulator): 17 / 17 checks OK |
 | GBA | Built with arm-none-eabi-gcc 13.2; run on mGBA 0.10 (libmgba) and the screen checked |
 | RISC-V | Run with riscv64-unknown-elf-gcc 13.2 / QEMU 8.2.2; output matches `riscv/measured_log.txt` |
 

@@ -161,6 +161,23 @@ def main():
           a_first==[1,1,0] and start_first==[1,1,0],
           f'A先={a_first} START先={start_first}')
 
+
+    # [17] 第19章：hello.asm ― 起動して、VBlank ごとにメインループが一周する
+    m,meta=run('hello.asm', max_steps=1, vblank=False)
+    syms=meta[0]
+    dw=syms.get('DoWork'); passes=0; frames={'n':0}
+    steps=0; nv=2000
+    while steps<60000:
+        if steps>=nv:
+            nv+=2000; frames['n']+=1
+            if m.mask<6: m.exception(30,m.pc,set_mask=6)
+        if m.pc==dw: passes+=1
+        m.step(); steps+=1
+    hdr=bytes(m.read8(0x100+i) for i in range(16)).decode('ascii')
+    check(17,'第19章5節','hello.asm：VBlank 一回につき、メインループが一周する',
+          hdr=='SEGA MEGA DRIVE ' and m.read32(30*4)==syms.get('VBlankHandler') and abs(passes-frames['n'])<=1,
+          f'ヘッダ="{hdr.strip()}" VBlank={frames["n"]}回 ループ={passes}周')
+
     # ---- レポート ----
     print("="*64)
     print(" MeijinOS68k ── 本書の主張を、実際に走らせて検査")
