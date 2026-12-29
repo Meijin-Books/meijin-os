@@ -2,7 +2,16 @@
 
 # meijin-os
 
-書籍『**ゲームボーイから始めるOS自作入門 ― メガドライブ・GBA・RISC-V で、4つの OS を作る**』（Meijin シリーズ）のサンプルコードです。
+ゲームボーイで動く、小さなマルチタスク OS です。同じ骨格の OS を、メガドライブ・GBA・RISC-V でも作ります。
+
+![ゲームボーイで三つのタスクが同時に動く様子。暴走タスクを止めても、残りは動き続ける](docs/demo.gif)
+
+**すぐ試せます：** [`gameboy/meijin10.gb`](gameboy/meijin10.gb) をダウンロードして、ゲームボーイのエミュレータ（BGB / SameBoy / Emulicious / mGBA）で開いてください。ビルドは不要です。
+
+- **A**：二行目のカウンタが 1 増える
+- **SELECT + START**：暴走タスク（三行目）を止める
+
+書籍『**[ゲームボーイから始めるOS自作入門：メガドライブ・GBA・RISC-Vで4つのOSを作る](https://www.amazon.co.jp/dp/B0HL4YMQ6S)**』（Meijin シリーズ）のサンプルコードです。
 ゲームボーイ・メガドライブ・ゲームボーイアドバンス・RISC-V（QEMU）の四つの機種で、同じ骨格の小さな OS を四度作ります。
 
 | フォルダ | 部 | 機種 / CPU | 主題 |
@@ -16,7 +25,7 @@
 付録G（ゲームボーイ／メガドライブ）・付録H（GBA／RISC-V）に載せたコードの全文は、ここにあります。
 ただし `riscv/kernel.c` は本書のログを実測するための検証カーネルで、関数名と構成が付録Hと一部異なります（対応は付録H 4節と `riscv/README.md`）。
 
-`gameboy/` フォルダは、書籍『1日で読めるアセンブリ・OS自作入門：ゲームボーイ編』のソースコードも兼ねています（章の対応は [`gameboy/README.md`](gameboy/README.md)）。
+`gameboy/` フォルダは、書籍『**[１日で読めるアセンブリ入門：ゲームボーイでOS自作編](https://www.amazon.co.jp/dp/B0H4X4YHZ4)**』のソースコードも兼ねています（章の対応は [`gameboy/README.md`](gameboy/README.md)）。
 
 ## 必要なもの
 
@@ -45,6 +54,10 @@ Git を使わない場合は、ページ上部の緑色の **Code** ボタン �
 | メガドライブ | `tools/verify.py`（付属の 68000 エミュレータ）で 17 / 17 項目 OK |
 | GBA | arm-none-eabi-gcc 13.2 でビルド、mGBA 0.10（libmgba）で実行・画面確認 |
 | RISC-V | riscv64-unknown-elf-gcc 13.2 / QEMU 8.2.2 で実行、`riscv/measured_log.txt` と一致 |
+
+## 作り方について
+
+コードと書籍は、著者の指示のもとで Claude（AI）を使って書いています。
 
 ## ライセンス
 
