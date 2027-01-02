@@ -7,6 +7,11 @@ On an 8-bit machine with 8 KB of RAM and no protection, it grows an OS with a 32
 
 > **Note:** Comments in the source files are written in Japanese.
 
+> 📖 The books behind this code:
+> - New to assembly: [Learn Assembly and Build a Tiny OS on a Game Boy](https://www.amazon.com/dp/B0HS2GZ9DT)
+> - Four machines: [Build a Tiny Operating System on a Game Boy](https://www.amazon.com/dp/B0HL3MMFFH)
+
+
 ## Files
 
 | File | What it is | Chapter |
